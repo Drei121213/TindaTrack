@@ -3,16 +3,55 @@
 A desktop sari-sari store management application using Java, JavaFX with FXML,
 Maven, and MySQL through JDBC.
 
-## Current scope: Day 7, Task 2 completed; SB02 summary cards implemented
+## Current scope: Day 7, Task 5 licensing review and project-local work
 
-The latest verification passed **all 67 B4 cases**, including SB02 Dashboard
+The [local MySQL deployment plan](docs/MYSQL_DEPLOYMENT_PLAN.md) proposes a
+separate MySQL Community Server 8.4.13.1 LTS Windows service, generated limited
+credentials, external data storage and automatic setup. Project-local work is
+approved; the integrated installer is not implemented yet. The owner chose
+open-source distribution with source supplied; GPLv2-only is proposed for final
+approval, not yet applied. See the
+[license proposal and source obligations](docs/licensing/LICENSE_REVIEW.md). The
+[redistribution review](docs/REDISTRIBUTION_REVIEW.md) records remaining license,
+notice/source and Microsoft runtime gates. No service or database changes were
+made. See [historical planning evidence](docs/testing/day7-task5-planning.json) and
+the [current payload audit](docs/testing/day7-task5-license-evidence.json).
+The owner accepted internet during initial setup: the new design excludes
+Microsoft runtime files from our distribution and acquires a missing prerequisite
+directly from Microsoft on the destination. This flow still requires implementation
+and testing. The audit never executes vendor binaries or accesses MySQL.
+
+The following Task 4 installer remains an app-only preview, with external MySQL
+setup required. It is not yet a fully automatic or release-cleared distribution.
+
+The current installer is
+`dist/installer-day7-task4-v4/TindaTrack-Setup.exe`. It was built with Java 21 and
+the explicitly approved project-local WiX tools. All 14 installer metadata checks
+passed. Installation/uninstallation have not been executed; automatic MySQL
+deployment and clean-machine tests remain later tasks. See the
+[installer build guide](docs/WINDOWS_INSTALLER_BUILD.md).
+
+The verified Windows image is
+`dist/app-image-day7-task3-v6/TindaTrack/TindaTrack.exe`. Keep its whole folder
+together. It bundles Java 21, JavaFX and JDBC, and was opened directly through
+File Explorer. MySQL Server is not bundled or installed, so the image currently
+shows a clear MySQL setup error until external settings are supplied. Automatic
+MySQL deployment and clean-machine testing are still later tasks.
+See [Windows app-image instructions](docs/WINDOWS_APP_IMAGE.md).
+
+The installer keeps program files under `%LOCALAPPDATA%\TindaTrackApp` and
+connection settings separately under `%LOCALAPPDATA%\TindaTrack\config`.
+The Start Menu entry is included; desktop shortcuts are a build option.
+
+The completed Task 2 verification passed **all 67 B4 cases**, including SB02 Dashboard
 labels and numeric totals. The Dashboard now displays Total Products, Total
 Credits, and Expiring Soon using background, read-only queries. See the
 [Day 7 results](docs/testing/day7-task2-results.json) and
 [fresh B4 coverage](docs/testing/day7-task2-b4-coverage.json).
 Earlier Day 6 reports retain the original failure as historical evidence; they
-were not rewritten. Windows launcher, installer and MySQL deployment work remain
-for the later approved Day 7 tasks.
+were not rewritten. The Windows app-image launcher is now verified for Task 3;
+the EXE installer is now generated. MySQL deployment and installation testing
+remain for the later approved Day 7 tasks.
 
 Day 7 additional Task 2.5.3 completed the approved one-time import: 42 products
 were inserted, with no existing matches skipped. Database comparisons confirmed

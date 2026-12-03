@@ -10,6 +10,15 @@
     <name>TindaTrack</name>
     <description>A desktop sari-sari store management application.</description>
 
+    <licenses>
+        <license>
+            <name>GNU General Public License, version 2 only</name>
+            <url>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</url>
+            <distribution>repo</distribution>
+            <comments>Applies to TindaTrack's own application code. Third-party components retain their own licenses and exceptions; see docs/licensing/LICENSE_REVIEW.md.</comments>
+        </license>
+    </licenses>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>

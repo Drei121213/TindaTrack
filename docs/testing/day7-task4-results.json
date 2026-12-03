@@ -1,0 +1,151 @@
+{
+  "task": "Day 7 Task 4 - Windows EXE installer",
+  "date": "2026-11-28",
+  "status": "Installer generated and read-only metadata verified; installation/uninstallation not executed",
+  "artifact": "dist/installer-day7-task4-v4/TindaTrack-Setup.exe",
+  "version": "1.0.0",
+  "sha256": "C0359C75E6FE321604F822D4485005E62FFCAFC430D4E425573C4605BA841F04",
+  "bytes": 51007488,
+  "peMachine": "0x8664",
+  "authenticode": "NotSigned",
+  "appImage": "dist/app-image-day7-task3-v6/TindaTrack",
+  "java": "21.0.10",
+  "javafx": "21.0.12",
+  "tools": {
+    "jdkPackager": "21.0.10 x64",
+    "wix": "3.14.1.8722",
+    "portableDirectory": "target/tools/wix-3.14.1",
+    "archiveSource": "https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip",
+    "archiveSha256": "6AC824E1642D6F7277D0ED7EA09411A508F6116BA6FAE0AA5F2C7DAA2FF43D31",
+    "downloadUseApproved": true,
+    "systemToolInstallation": false,
+    "persistentPathChange": false,
+    "communitySupport": "WiX 3 out of community support; explicitly approved preview toolchain"
+  },
+  "installerDesign": {
+    "perUser": true,
+    "programDirectory": "%LOCALAPPDATA%\\TindaTrackApp",
+    "externalConfigDirectory": "%LOCALAPPDATA%\\TindaTrack\\config",
+    "startMenu": true,
+    "desktopShortcut": false,
+    "desktopBuildOptionAvailable": true,
+    "upgradeUuid": "73a1767c-fbb5-4b33-8563-07e488bc114d",
+    "downgradesAllowed": false,
+    "customIcon": "None exists; verified image default retained"
+  },
+  "build": {
+    "jpackageExitCode": 0,
+    "automaticMsiChecksPassed": 14,
+    "fileCount": 271,
+    "checks": {
+      "productName": true,
+      "version": true,
+      "upgradeIdentity": true,
+      "perUserScope": true,
+      "separateProgramDirectory": true,
+      "startMenu": true,
+      "desktopChoice": true,
+      "launcher": true,
+      "shortcutTargetsLauncher": true,
+      "bundledRuntime": true,
+      "bundledJavaFx": true,
+      "requiredJars": true,
+      "noPrivateDataFiles": true,
+      "downgradeBlocked": true
+    },
+    "shortcuts": [
+      {
+        "Name": "_epwb1ya|TindaTrack",
+        "Directory": "dir9cc2dd83722e346ca0705bd6f0ba0c4d",
+        "Target": "[#filed1aeb4c417a33f68bf79f0f7d6eda30a]"
+      }
+    ],
+    "installerManifestMatches": true
+  },
+  "warnings": [
+    {
+      "code": "ICE69",
+      "source": "jpackage-generated shortcut component",
+      "meaning": "Shortcut target is owned by a different component in the same feature",
+      "outcome": "Non-blocking WiX warning; inspector confirmed target is packaged TindaTrack.exe; installed shortcut behavior remains untested"
+    }
+  ],
+  "privacy": {
+    "imageManifestIntegrity": "Pass",
+    "realCredentialsIncluded": false,
+    "storeRecordsIncluded": false,
+    "mysqlServerIncluded": false,
+    "seedImported": false,
+    "databaseChanges": "None",
+    "applicationSourceChanges": "None in Task 4",
+    "schemaChanges": "None"
+  },
+  "tests": [
+    {
+      "id": "D7T4-01",
+      "expected": "Compatible JDK 21 and approved WiX 3",
+      "actual": "Java 21.0.10 with project-local WiX 3.14.1.8722 built successfully",
+      "status": "Pass"
+    },
+    {
+      "id": "D7T4-02",
+      "expected": "Native TindaTrack-Setup.exe created",
+      "actual": "EXE generated, renamed, SHA-256 matched manifest, valid MZ/PE headers",
+      "status": "Pass"
+    },
+    {
+      "id": "D7T4-03",
+      "expected": "Package identity, paths, shortcuts, runtime, privacy and downgrade rules correct",
+      "actual": "14 automatic read-only MSI metadata checks passed over 271 files",
+      "status": "Pass"
+    },
+    {
+      "id": "D7T4-04",
+      "expected": "Successful Windows installation and actual shortcuts",
+      "actual": "Installer was not executed",
+      "status": "Not Run"
+    },
+    {
+      "id": "D7T4-05",
+      "expected": "Uninstall and upgrades preserve external settings/data",
+      "actual": "No install/uninstall/upgrade performed",
+      "status": "Not Run"
+    },
+    {
+      "id": "D7T4-06",
+      "expected": "Desktop-enabled build variant",
+      "actual": "Current build requests Start Menu only; optional desktop build was not executed",
+      "status": "Not Run"
+    }
+  ],
+  "notIncluded": [
+    "MySQL deployment (Task 5)",
+    "Clean-machine/offline installation tests (Task 6)",
+    "Public release/licensing completion and signing"
+  ],
+  "filesCreated": [
+    "packaging/build-installer.ps1",
+    "packaging/inspect-installer.ps1",
+    "packaging/windows/overrides.wxi",
+    "docs/WINDOWS_INSTALLER_BUILD.md",
+    "docs/testing/day7-task4-preflight.json",
+    "docs/testing/day7-task4-results.json"
+  ],
+  "filesModified": [
+    "README.md"
+  ],
+  "generatedOutputDirectories": [
+    "dist/installer-day7-task4-v4",
+    "target/installer-day7-task4-v4",
+    "target/tools/wix-3.14.1",
+    "target/day7-task4-template-review"
+  ],
+  "previousOutputs": "Initial preflight and failed/superseded output retained as historical/ignored build evidence",
+  "gitCommandsExecuted": false,
+  "installerExecuted": false,
+  "references": [
+    "https://docs.oracle.com/en/java/javase/21/docs/specs/man/jpackage.html",
+    "https://learn.microsoft.com/en-us/windows/win32/msi/installer-opendatabase",
+    "https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm"
+  ]
+}

@@ -209,7 +209,9 @@ public class LoginController {
             createAccountLink.setText("Retry account check");
             createAccountLink.setVisible(true);
             if (feedbackLabel.getText().isEmpty()) {
-                showFeedback("Could not check account availability. Please try again.", true);
+                showFeedback(Boolean.getBoolean("tindatrack.packaged")
+                        ? "Cannot connect to MySQL. Check the database setup and try again."
+                        : "Could not check account availability. Please try again.", true);
             }
         });
 

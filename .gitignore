@@ -27,6 +27,9 @@ replay_pid*
 target/
 .m2/
 
+# Generated Windows application images and installers
+/dist/
+
 # IDE and editor workspace files
 .idea/
 *.iml

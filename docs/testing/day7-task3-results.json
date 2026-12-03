@@ -1,0 +1,188 @@
+{
+  "task": "Day 7 Task 3 - Windows app-image",
+  "date": "2026-11-28",
+  "status": "App image verified; installer/MySQL deployment/clean-machine testing pending",
+  "artifact": "dist/app-image-day7-task3-v6/TindaTrack/TindaTrack.exe",
+  "imageBytes": 141341831.0,
+  "appVersion": "1.0.0",
+  "mavenVersion": "1.0-SNAPSHOT",
+  "bundledJava": "21.0.10",
+  "javafx": "21.0.12",
+  "connectorJ": "9.7.0",
+  "protobuf": "4.31.1",
+  "unitTests": {
+    "passed": 112,
+    "failed": 0,
+    "skipped": 24,
+    "suites": [
+      {
+        "name": "tindatrack.core.DashboardDatabaseTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 8
+      },
+      {
+        "name": "tindatrack.core.DesktopConfigurationTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "tindatrack.credit.CreditDatabaseTest",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 16
+      },
+      {
+        "name": "tindatrack.credit.CreditRulesTest",
+        "tests": 30,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "tindatrack.credit.PaymentRulesTest",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "tindatrack.guest.GuestPermissionsTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "tindatrack.inventory.ExpirationDatesTest",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "tindatrack.inventory.ProductImportFileTest",
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "packagedAuthentication": {
+    "passed": 8,
+    "failed": 0,
+    "method": "Existing FXML/controller checks with fake DAO responses using the final packaged JAR/runtime",
+    "results": [
+      "AUTH\tLogin_RequiredFields\tPass\tFXML/controller assertions passed with fake DAO responses; no database opened.",
+      "AUTH\tLogin_BusyGuard\tPass\tFXML/controller assertions passed with fake DAO responses; no database opened.",
+      "AUTH\tLogin_ObsoleteResult\tPass\tFXML/controller assertions passed with fake DAO responses; no database opened.",
+      "AUTH\tLogin_ConnectionRetry\tPass\tFXML/controller assertions passed with fake DAO responses; no database opened.",
+      "AUTH\tLogin_AccountCheckRetry\tPass\tFXML/controller assertions passed with fake DAO responses; no database opened.",
+      "AUTH\tRegistration_RequiredFields\tPass\tFXML/controller assertions passed with fake DAO responses; no database opened.",
+      "AUTH\tRegistration_BusyAndDuplicate\tPass\tFXML/controller assertions passed with fake DAO responses; no database opened.",
+      "AUTH\tRegistration_ConnectionRetry\tPass\tFXML/controller assertions passed with fake DAO responses; no database opened."
+    ]
+  },
+  "packagedLayouts": {
+    "passed": 20,
+    "failed": 0,
+    "method": "Existing 20 offscreen FXML checks with in-memory rows, using the final packaged JAR/runtime and an empty test home",
+    "results": [
+      "LAYOUT\towner-home-1024x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\tinventory-1024x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\texpiring-soon-1024x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\tcredit-1024x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\tlogin-1024x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\tguest-1024x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\towner-home-1366x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\tinventory-1366x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\texpiring-soon-1366x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\tcredit-1366x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\tlogin-1366x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\tguest-1366x768\tPass\tControls and table widths fit; rendered with in-memory examples.",
+      "LAYOUT\tregister-500x600\tPass\tSave/Create and Cancel fit with validation messages visible; fields scroll.",
+      "LAYOUT\tregister-420x460\tPass\tSave/Create and Cancel fit with validation messages visible; fields scroll.",
+      "LAYOUT\tproduct-form-500x600\tPass\tSave/Create and Cancel fit with validation messages visible; fields scroll.",
+      "LAYOUT\tproduct-form-420x460\tPass\tSave/Create and Cancel fit with validation messages visible; fields scroll.",
+      "LAYOUT\trecord-utang-500x600\tPass\tSave/Create and Cancel fit with validation messages visible; fields scroll.",
+      "LAYOUT\trecord-utang-420x460\tPass\tSave/Create and Cancel fit with validation messages visible; fields scroll.",
+      "LAYOUT\trecord-payment-500x600\tPass\tSave/Create and Cancel fit with validation messages visible; fields scroll.",
+      "LAYOUT\trecord-payment-420x460\tPass\tSave/Create and Cancel fit with validation messages visible; fields scroll."
+    ]
+  },
+  "explorerLaunch": {
+    "status": "Pass",
+    "method": "Opened the final EXE pathname in Windows File Explorer address bar; no Maven invocation",
+    "title": "TindaTrack",
+    "styledLoginObserved": true,
+    "mysqlSetupError": "Cannot connect to MySQL. Check the database setup and try again."
+  },
+  "runtimeProbe": {
+    "status": "Pass",
+    "java21": true,
+    "javafxModules": 4,
+    "jdbcDriverRegistered": true,
+    "protobufPresent": true,
+    "fxmlResources": 11,
+    "databaseConnectionsOpened": 0,
+    "emptyTestHomeCacheCreated": false
+  },
+  "loadedModules": [
+    {
+      "Module": "jvm.dll",
+      "Path": "runtime\\bin\\server\\jvm.dll"
+    },
+    {
+      "Module": "prism_d3d.dll",
+      "Path": "runtime\\bin\\javafx\\prism_d3d.dll"
+    },
+    {
+      "Module": "glass.dll",
+      "Path": "runtime\\bin\\javafx\\glass.dll"
+    },
+    {
+      "Module": "javafx_font.dll",
+      "Path": "runtime\\bin\\javafx\\javafx_font.dll"
+    }
+  ],
+  "payload": {
+    "manifestMatches": true,
+    "hashedFiles": 270,
+    "realDatabaseConfigIncluded": false,
+    "storeDataIncluded": false,
+    "developmentPathsInLauncher": false,
+    "mysqlServerIncluded": false,
+    "startupSeedImport": false
+  },
+  "databaseChanges": "None. Unit tests disabled live database fixtures; packaged checks used fake/in-memory data or offline driver/resource checks. Packaged startup found no external settings.",
+  "remaining": [
+    "EXE installer and shortcuts (Task 4)",
+    "Automatic local MySQL deployment and redistribution review (Task 5)",
+    "Clean Windows VM, offline installation, persistence/update/uninstall testing (Task 6)",
+    "Live edit-save test on imported store products remains unperformed"
+  ],
+  "sourceFilesCreated": [
+    "src/main/java/tindatrack/core/DesktopLauncher.java",
+    "src/test/java/tindatrack/core/DesktopConfigurationTest.java",
+    "packaging/build-app-image.ps1",
+    "packaging/APP_IMAGE_README.txt",
+    "docs/WINDOWS_APP_IMAGE.md",
+    "docs/testing/day7-task3-results.json"
+  ],
+  "sourceFilesModified": [
+    ".gitignore",
+    "README.md",
+    "src/main/java/tindatrack/core/DatabaseConnection.java",
+    "src/main/java/tindatrack/authentication/LoginController.java"
+  ],
+  "references": [
+    "https://docs.oracle.com/en/java/javase/21/docs/specs/man/jpackage.html",
+    "https://openjfx.io/openjfx-docs/modular"
+  ],
+  "gitCommandsExecuted": false
+}

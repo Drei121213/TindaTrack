@@ -15,7 +15,7 @@ import java.util.Properties;
  */
 public final class DatabaseConnection {
 
-    private static final Path CONFIG_PATH = Path.of("config", "database.properties");
+    private static final Path DEFAULT_CONFIG_PATH = Path.of("config", "database.properties");
 
     private DatabaseConnection() {
         // This utility class is used through its static getConnection method.
@@ -23,15 +23,17 @@ public final class DatabaseConnection {
 
     /**
      * Opens a new connection. The caller must close it, preferably using
-     * try-with-resources. Run from the folder containing pom.xml.
+     * try-with-resources. Maven uses project-local settings; the desktop launcher
+     * supplies the current user's external settings path.
      */
     public static Connection getConnection() throws IOException, SQLException {
-        if (!Files.isRegularFile(CONFIG_PATH)) {
-            throw new IOException("Create config/database.properties from the example first.");
+        Path configPath = configurationPath();
+        if (!Files.isRegularFile(configPath)) {
+            throw new IOException("Create the local database settings from the safe example first.");
         }
 
         Properties config = new Properties();
-        try (Reader reader = Files.newBufferedReader(CONFIG_PATH, StandardCharsets.UTF_8)) {
+        try (Reader reader = Files.newBufferedReader(configPath, StandardCharsets.UTF_8)) {
             config.load(reader);
         } catch (IllegalArgumentException exception) {
             throw new IOException("Invalid properties format in config/database.properties.");
@@ -52,6 +54,12 @@ public final class DatabaseConnection {
         connectionProperties.setProperty("socketTimeout", "5000");
 
         return DriverManager.getConnection(url, connectionProperties);
+    }
+
+    /** An explicit path lets packaged launches work independently of their working directory. */
+    static Path configurationPath() {
+        String explicit = System.getProperty("tindatrack.config.file");
+        return explicit == null || explicit.isBlank() ? DEFAULT_CONFIG_PATH : Path.of(explicit);
     }
 
     /**

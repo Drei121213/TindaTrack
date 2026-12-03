@@ -1,0 +1,508 @@
+{
+  "status": "Task 5 in progress; application license adopted; distribution and installation gates remain open",
+  "mysql": {
+    "archive": "target/task5-license-review-v1/mysql-8.4.13.1-winx64.zip",
+    "sha256": "B96B13299BD0E74DEAF543AE77D7AEA5DAC57BFAE24AE30902D8899912A43382",
+    "md5": "d05e97a33b1bb0f49d88f09447bc3f9c",
+    "publishedMd5Matches": true,
+    "signatureVerified": false,
+    "licenseEntry": "mysql-8.4.13.1-winx64/LICENSE",
+    "licenseSha256": "627EE2A5B4B508844C37B8617B77ADB1747B47B7DE10D66AF6816021498D15CD",
+    "licenseHeading": "MySQL 8.4.13 Community",
+    "headingCaveat": "8.4.13.1 archive retains an 8.4.13 license heading",
+    "gplV2AndAdditionalPermissionFound": true,
+    "microsoftRuntimeDllEntries": [],
+    "serverExecuted": false
+  },
+  "javafx": {
+    "archive": "target/task5-license-review-v1/openjfx-21.0.12_windows-x64_bin-sdk.zip",
+    "sha256": "78AB10816E71ED51808BC5853BB26F38CF35B550A4CEC233DBC4FBF5A3E8574C",
+    "legalFiles": [
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.base/ADDITIONAL_LICENSE_INFO",
+        "sha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.base/ASSEMBLY_EXCEPTION",
+        "sha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.base/LICENSE",
+        "sha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.controls/ADDITIONAL_LICENSE_INFO",
+        "sha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.controls/ASSEMBLY_EXCEPTION",
+        "sha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.controls/LICENSE",
+        "sha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.fxml/ADDITIONAL_LICENSE_INFO",
+        "sha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.fxml/ASSEMBLY_EXCEPTION",
+        "sha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.fxml/LICENSE",
+        "sha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.graphics/ADDITIONAL_LICENSE_INFO",
+        "sha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.graphics/ASSEMBLY_EXCEPTION",
+        "sha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.graphics/jpeg_fx.md",
+        "sha256": "4D8164326ADBB7C6A3DBB65B1979962915E4B6F67EB5885409C80A3F350B322A"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.graphics/LICENSE",
+        "sha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726"
+      },
+      {
+        "path": "javafx-sdk-21.0.12/legal/javafx.graphics/mesa3d.md",
+        "sha256": "63F4E6F75CAEBBCCB95D903FB43E46AC7111B3624D0A34F146B276D7D9E7B152"
+      }
+    ],
+    "nativeFileComparisons": [
+      {
+        "filename": "api-ms-win-core-console-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-datetime-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-debug-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-errorhandling-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-file-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-file-l1-2-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-file-l2-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-handle-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-heap-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-interlocked-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-libraryloader-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-localization-l1-2-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-memory-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-namedpipe-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-processenvironment-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-processthreads-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-processthreads-l1-1-1.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-profile-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-string-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-synch-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-synch-l1-2-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-sysinfo-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-timezone-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-core-util-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-conio-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-convert-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-environment-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-heap-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-locale-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-math-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-multibyte-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-private-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-process-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-runtime-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-stdio-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-string-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-time-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "api-ms-win-crt-utility-l1-1-0.dll",
+        "matches": true
+      },
+      {
+        "filename": "decora_sse.dll",
+        "matches": true
+      },
+      {
+        "filename": "glass.dll",
+        "matches": true
+      },
+      {
+        "filename": "javafx_font.dll",
+        "matches": true
+      },
+      {
+        "filename": "javafx_iio.dll",
+        "matches": true
+      },
+      {
+        "filename": "msvcp140.dll",
+        "matches": true
+      },
+      {
+        "filename": "msvcp140_1.dll",
+        "matches": true
+      },
+      {
+        "filename": "msvcp140_2.dll",
+        "matches": true
+      },
+      {
+        "filename": "prism_common.dll",
+        "matches": true
+      },
+      {
+        "filename": "prism_d3d.dll",
+        "matches": true
+      },
+      {
+        "filename": "prism_sw.dll",
+        "matches": true
+      },
+      {
+        "filename": "ucrtbase.dll",
+        "matches": true
+      },
+      {
+        "filename": "vcruntime140.dll",
+        "matches": true
+      },
+      {
+        "filename": "vcruntime140_1.dll",
+        "matches": true
+      }
+    ],
+    "comparisonCount": 53,
+    "allComparedFilesMatch": true,
+    "stagedLegalFiles": [
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.base/ADDITIONAL_LICENSE_INFO",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.base/ADDITIONAL_LICENSE_INFO",
+        "expectedSha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916",
+        "actualSha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.base/ASSEMBLY_EXCEPTION",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.base/ASSEMBLY_EXCEPTION",
+        "expectedSha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB",
+        "actualSha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.base/LICENSE",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.base/LICENSE",
+        "expectedSha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726",
+        "actualSha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.controls/ADDITIONAL_LICENSE_INFO",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.controls/ADDITIONAL_LICENSE_INFO",
+        "expectedSha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916",
+        "actualSha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.controls/ASSEMBLY_EXCEPTION",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.controls/ASSEMBLY_EXCEPTION",
+        "expectedSha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB",
+        "actualSha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.controls/LICENSE",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.controls/LICENSE",
+        "expectedSha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726",
+        "actualSha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.fxml/ADDITIONAL_LICENSE_INFO",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.fxml/ADDITIONAL_LICENSE_INFO",
+        "expectedSha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916",
+        "actualSha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.fxml/ASSEMBLY_EXCEPTION",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.fxml/ASSEMBLY_EXCEPTION",
+        "expectedSha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB",
+        "actualSha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.fxml/LICENSE",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.fxml/LICENSE",
+        "expectedSha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726",
+        "actualSha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.graphics/ADDITIONAL_LICENSE_INFO",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.graphics/ADDITIONAL_LICENSE_INFO",
+        "expectedSha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916",
+        "actualSha256": "A69BCE275BA7A3570AF6579CB0F55682CD75FEDFCD49E0E8E9022270C447C916",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.graphics/ASSEMBLY_EXCEPTION",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.graphics/ASSEMBLY_EXCEPTION",
+        "expectedSha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB",
+        "actualSha256": "A44EB7B5CAF5534C6EF536B21EDB40B4D6BABF91BF97D9D45596868618B2C6FB",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.graphics/jpeg_fx.md",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.graphics/jpeg_fx.md",
+        "expectedSha256": "4D8164326ADBB7C6A3DBB65B1979962915E4B6F67EB5885409C80A3F350B322A",
+        "actualSha256": "4D8164326ADBB7C6A3DBB65B1979962915E4B6F67EB5885409C80A3F350B322A",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.graphics/LICENSE",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.graphics/LICENSE",
+        "expectedSha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726",
+        "actualSha256": "4B9ABEBC4338048A7C2DC184E9F800DEB349366BDF28EB23C2677A77B4C87726",
+        "status": "Pass"
+      },
+      {
+        "path": "docs/licensing/third-party/openjfx-21.0.12/javafx.graphics/mesa3d.md",
+        "sourceEntry": "javafx-sdk-21.0.12/legal/javafx.graphics/mesa3d.md",
+        "expectedSha256": "63F4E6F75CAEBBCCB95D903FB43E46AC7111B3624D0A34F146B276D7D9E7B152",
+        "actualSha256": "63F4E6F75CAEBBCCB95D903FB43E46AC7111B3624D0A34F146B276D7D9E7B152",
+        "status": "Pass"
+      }
+    ]
+  },
+  "existingImage": {
+    "verifiedManifestEntries": 270,
+    "applicationJars": [
+      "mysql-connector-j-9.7.0.jar",
+      "protobuf-java-4.31.1.jar",
+      "tindatrack.jar"
+    ],
+    "testJarsPackaged": false,
+    "connectorLicenseSha256": "75D3A92B08C7BF9476BAB5A8661E3ABEDC081463D85C93251AAB60A5E0AD92CE",
+    "connectorUniversalFossExceptionFound": true,
+    "microsoftDlls": [
+      "runtime/bin/javafx/msvcp140.dll",
+      "runtime/bin/javafx/msvcp140_1.dll",
+      "runtime/bin/javafx/msvcp140_2.dll",
+      "runtime/bin/javafx/ucrtbase.dll",
+      "runtime/bin/javafx/vcruntime140.dll",
+      "runtime/bin/javafx/vcruntime140_1.dll",
+      "runtime/bin/msvcp140.dll",
+      "runtime/bin/ucrtbase.dll",
+      "runtime/bin/vcruntime140.dll",
+      "runtime/bin/vcruntime140_1.dll"
+    ],
+    "releaseCleared": false
+  },
+  "databaseAccessed": false,
+  "servicesChanged": false,
+  "payloadExecuted": false,
+  "task": "Day 7 Task 5 - conditional licensing assessment and project-local payload audit",
+  "date": "2026-11-28",
+  "ownerDecisions": {
+    "projectLocalImplementation": "Approved; separate approval required for system/database changes",
+    "applicationDistribution": "Open source, with source supplied",
+    "visualStudioLicense": "Only VS Code; no redistribution entitlement established",
+    "initialSetupInternet": "Approved",
+    "applicationLicense": "GPL-2.0-only adopted for TindaTrack own application code"
+  },
+  "proposal": {
+    "path": "docs/licensing/LICENSE.proposed.txt",
+    "sha256": "F106C2822ECDC0637897AE08D851EF3B17F53F8ED47FFD9917CE82F6919117FE",
+    "reference": "Installed OpenJDK GPLv2 text, before its separate Classpath exception",
+    "activeRootLicenseCreated": false
+  },
+  "releaseGates": [
+    "MySQL GPG signature verification before executable use/bundling",
+    "Exact corresponding-source archives and notice staging",
+    "Rebuild image to exclude Microsoft runtime files from distributed payload",
+    "Implement/test direct-from-Microsoft prerequisite acquisition and user license acceptance",
+    "Separate approval before any protected-system or existing database changes",
+    "Actual clean Windows installation and persistence/upgrade/uninstall acceptance",
+    "Stage protobuf BSD notice and audit all runtime/native notices in release image",
+    "Integrate notices/source archives into packaging allowlist",
+    "Implement and test direct-from-Microsoft prerequisite acquisition; no runtime redistribution",
+    "Build integrated MySQL deployment candidate and validate in isolated Windows test environment"
+  ],
+  "checks": {
+    "imageAllowlistAndHashes": "Pass",
+    "auditorSyntaxAndReviewDocumentLinks": "Pass",
+    "reviewOnlyLicenseAndUnchangedPomLicenseMetadata": "Pass",
+    "auditorRejectsOutputOutsideTargetWithoutCreatingFile": "Pass",
+    "mysqlPublishedChecksum": "Pass; MD5 comparison only, not GPG authentication",
+    "javafxNativeFiles": "53 compared; all match",
+    "javafxLegalFilesForShippedModules": 14,
+    "actualMysqlServerExecuted": false,
+    "actualMysqlDatabaseInitialized": false,
+    "installerBuiltOrExecuted": false,
+    "realCredentialsReadOrIncluded": false,
+    "privateStoreDataReadOrIncluded": false,
+    "schemaAndPomHashes": "Unchanged from planning",
+    "task4InstallerSha256": "C0359C75E6FE321604F822D4485005E62FFCAFC430D4E425573C4605BA841F04",
+    "applicationLicenseAdopted": "GPL-2.0-only; root LICENSE and Maven metadata",
+    "systemServicesOrPrerequisitesChanged": false,
+    "existingDatabaseAccessed": false,
+    "javafxNoticesStaged": "Pass; 14 files, each SHA-256 matches inspected SDK archive and prior audit"
+  },
+  "filesCreated": [
+    "packaging/mysql/inspect-payloads.py",
+    "docs/licensing/LICENSE_REVIEW.md",
+    "docs/licensing/LICENSE.proposed.txt",
+    "docs/testing/day7-task5-license-evidence.json",
+    "docs/licensing/third-party/mysql-community-8.4.13.1/LICENSE",
+    "docs/licensing/third-party/connector-j-9.7.0/LICENSE",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.base/ADDITIONAL_LICENSE_INFO",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.base/ASSEMBLY_EXCEPTION",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.base/LICENSE",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.controls/ADDITIONAL_LICENSE_INFO",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.controls/ASSEMBLY_EXCEPTION",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.controls/LICENSE",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.fxml/ADDITIONAL_LICENSE_INFO",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.fxml/ASSEMBLY_EXCEPTION",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.fxml/LICENSE",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.graphics/ADDITIONAL_LICENSE_INFO",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.graphics/ASSEMBLY_EXCEPTION",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.graphics/jpeg_fx.md",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.graphics/LICENSE",
+    "docs/licensing/third-party/openjfx-21.0.12/javafx.graphics/mesa3d.md"
+  ],
+  "filesModified": [
+    "README.md",
+    "docs/MYSQL_DEPLOYMENT_PLAN.md",
+    "docs/REDISTRIBUTION_REVIEW.md",
+    "docs/licensing/LICENSE_REVIEW.md",
+    "docs/MYSQL_DEPLOYMENT_PLAN.md",
+    "docs/REDISTRIBUTION_REVIEW.md",
+    "docs/testing/day7-task5-license-evidence.json"
+  ],
+  "ignoredAuditDirectory": "target/task5-license-review-v1",
+  "gitCommandsExecuted": false,
+  "thirdPartyNoticesStaged": {
+    "mysql": "docs/licensing/third-party/mysql-community-8.4.13.1/LICENSE",
+    "connectorJ": "docs/licensing/third-party/connector-j-9.7.0/LICENSE",
+    "openjfx": "14 official legal files staged and SHA-256 verified",
+    "protobuf": "Pending staging"
+  }
+}
