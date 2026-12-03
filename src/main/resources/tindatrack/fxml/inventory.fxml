@@ -5,47 +5,82 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
+<!-- Inventory page (Option A): header, three summary cards, then one panel holding the toolbar and table. -->
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="tindatrack.inventory.InventoryController"
-      styleClass="page-root" stylesheets="@../css/inventory.css" spacing="12">
-    <Label text="Inventory Management" styleClass="inventory-title" />
-    <Label text="Search products, then select a row to edit or delete it. Prices are in Philippine pesos."
-           wrapText="true" styleClass="page-subtitle" />
+      styleClass="page-root" stylesheets="@../css/inventory.css" spacing="18">
 
-    <HBox alignment="CENTER_LEFT" spacing="8">
-        <TextField fx:id="searchField" promptText="Search by product name" accessibleText="Product name"
-                   minWidth="120" onAction="#handleSearch" HBox.hgrow="ALWAYS" />
-        <Button fx:id="searchButton" text="Search" onAction="#handleSearch" styleClass="login-button" />
+    <HBox alignment="BOTTOM_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Inventory" styleClass="inventory-title" />
+            <Label text="All products in your store. Prices are in Philippine pesos."
+                   wrapText="true" styleClass="page-subtitle" />
+        </VBox>
+        <FlowPane hgap="8" vgap="8" alignment="CENTER_RIGHT" prefWrapLength="420">
+            <Button fx:id="sampleButton" text="Download sample CSV" onAction="#handleDownloadSample"
+                    styleClass="guest-button" />
+            <Button fx:id="importButton" text="Import Products" onAction="#handleImportProducts"
+                    styleClass="guest-button" />
+            <Button fx:id="addProductButton" text="+ Add Product" onAction="#handleAddProduct"
+                    styleClass="login-button" />
+        </FlowPane>
     </HBox>
 
-    <FlowPane hgap="8" vgap="8">
-        <Button fx:id="addProductButton" text="Add Product" onAction="#handleAddProduct"
-                styleClass="login-button" />
-        <Button fx:id="editProductButton" text="Edit Product" onAction="#handleEditProduct"
-                styleClass="guest-button" />
-        <Button fx:id="deleteProductButton" text="Delete Product" onAction="#handleDeleteProduct"
-                styleClass="guest-button,danger-button" />
-        <Button fx:id="refreshButton" text="Refresh" onAction="#handleRefresh" styleClass="guest-button" />
-    </FlowPane>
+    <GridPane hgap="14">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="33.33" />
+            <ColumnConstraints percentWidth="33.33" />
+            <ColumnConstraints percentWidth="33.33" />
+        </columnConstraints>
+        <VBox spacing="4" styleClass="summary-card" GridPane.columnIndex="0">
+            <Label text="Total products" styleClass="summary-label" />
+            <Label fx:id="totalProductsValue" text="—" styleClass="summary-value" />
+        </VBox>
+        <VBox spacing="4" styleClass="summary-card" GridPane.columnIndex="1">
+            <Label text="Low stock (5 or less)" styleClass="summary-label" />
+            <Label fx:id="lowStockValue" text="—" styleClass="summary-value,summary-value-warning" />
+        </VBox>
+        <VBox spacing="4" styleClass="summary-card" GridPane.columnIndex="2">
+            <Label text="Expired or expiring in 7 days" styleClass="summary-label" />
+            <Label fx:id="expiringValue" text="—" styleClass="summary-value,summary-value-danger" />
+        </VBox>
+    </GridPane>
 
-    <TableView fx:id="productsTable" editable="false" VBox.vgrow="ALWAYS"
-               minHeight="140" styleClass="inventory-table">
-        <columns>
-            <TableColumn fx:id="productId" text="ID" minWidth="48" prefWidth="58" maxWidth="90" />
-            <TableColumn fx:id="productName" text="Product Name" minWidth="160" prefWidth="240" />
-            <TableColumn fx:id="productPrice" text="Price (₱)" minWidth="100" prefWidth="115" />
-            <TableColumn fx:id="productStock" text="Stock" minWidth="65" prefWidth="80" styleClass="numeric-column" />
-            <TableColumn fx:id="productExpiration" text="Expiration Date" minWidth="135" prefWidth="150" />
-        </columns>
-        <placeholder>
-            <Label text="No products to display yet." styleClass="inventory-status" />
-        </placeholder>
-    </TableView>
+    <VBox styleClass="panel" VBox.vgrow="ALWAYS">
+        <FlowPane hgap="8" vgap="8" alignment="CENTER_LEFT" styleClass="panel-toolbar">
+            <TextField fx:id="searchField" promptText="Search product name…" accessibleText="Product name"
+                       prefWidth="300" minWidth="160" onAction="#handleSearch" />
+            <Button fx:id="searchButton" text="Search" onAction="#handleSearch" styleClass="guest-button" />
+            <Region minWidth="12" />
+            <Button fx:id="editProductButton" text="Edit" onAction="#handleEditProduct"
+                    styleClass="guest-button" />
+            <Button fx:id="deleteProductButton" text="Delete" onAction="#handleDeleteProduct"
+                    styleClass="guest-button,danger-button" />
+            <Button fx:id="refreshButton" text="Refresh" onAction="#handleRefresh" styleClass="guest-button" />
+        </FlowPane>
 
-    <Label fx:id="statusLabel" wrapText="true" minHeight="24" styleClass="inventory-status" />
+        <TableView fx:id="productsTable" editable="false" VBox.vgrow="ALWAYS"
+                   minHeight="140" styleClass="inventory-table">
+            <columns>
+                <TableColumn fx:id="productId" text="#" minWidth="44" prefWidth="52" maxWidth="70" />
+                <TableColumn fx:id="productName" text="PRODUCT" minWidth="160" prefWidth="260" />
+                <TableColumn fx:id="productPrice" text="PRICE" minWidth="100" prefWidth="115" />
+                <TableColumn fx:id="productStock" text="STOCK" minWidth="90" prefWidth="110" />
+                <TableColumn fx:id="productExpiration" text="EXPIRATION" minWidth="150" prefWidth="170" />
+            </columns>
+            <placeholder>
+                <Label text="No products to display yet." styleClass="inventory-status" />
+            </placeholder>
+        </TableView>
+    </VBox>
+
+    <Label fx:id="statusLabel" wrapText="true" minHeight="22" styleClass="inventory-status" />
 </VBox>

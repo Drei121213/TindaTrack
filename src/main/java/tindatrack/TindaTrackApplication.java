@@ -94,7 +94,8 @@ public class TindaTrackApplication extends Application {
         FXMLLoader homeLoader = loadView("owner-home.fxml");
         FXMLLoader navigationLoader = loadView("owner-navigation.fxml");
         home = homeLoader.getController();
-        home.configure(owner.fullName(), new DashboardDao(sessions, owner));
+        home.configure(owner.fullName(), new DashboardDao(sessions, owner),
+                destination -> navigateOwner(stage, owner, destination));
         sessions.begin(owner);
         if (login != null) login.deactivate();
         login = null;

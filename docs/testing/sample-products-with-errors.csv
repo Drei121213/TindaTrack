@@ -1,0 +1,13 @@
+Name,Price,Stock_Qty,Expiration_Date
+Test Good Product A,15.00,10,2027-05-01
+Test Good Product B (peso sign),₱25.50,8,
+Test Good Product C (thousands comma),"1,200.00",2,12/31/2027
+Test Missing Price,,10,2027-05-01
+Test Bad Price,abc,10,2027-05-01
+Test Negative Stock,12.00,-3,2027-05-01
+Test Missing Stock,12.00,,2027-05-01
+Test Impossible Date,12.00,5,2027-02-30
+Test Day-First Date,12.00,5,31/12/2027
+test good product a,18.00,4,2027-06-01
+Test Too Few Columns,12.00,5
+,,,

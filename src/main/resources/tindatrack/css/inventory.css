@@ -1,25 +1,15 @@
+/* Inventory and Expiring Soon pages; colours come from login.css. */
 .inventory-title {
-    -fx-font-size: 26px;
+    -fx-font-size: 28px;
     -fx-font-weight: bold;
-    -fx-text-fill: #203d2e;
-}
-
-.inventory-table {
-    -fx-border-color: #d6e4db;
-    -fx-border-radius: 8px;
-    -fx-background-radius: 8px;
-}
-
-.inventory-table .column-header .label {
-    -fx-font-size: 13px;
-    -fx-text-fill: #203d2e;
+    -fx-text-fill: #18261E;
 }
 
 .inventory-status {
-    -fx-text-fill: #52675b;
+    -fx-text-fill: #4E6157;
 }
 
 .inventory-status:error {
-    -fx-text-fill: #a12922;
+    -fx-text-fill: #A12922;
     -fx-font-weight: bold;
 }

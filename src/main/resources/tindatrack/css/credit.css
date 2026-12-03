@@ -1,30 +1,30 @@
 .credit-root {
-    -fx-padding: 20px;
+    -fx-padding: 28px 32px;
 }
 
 .credit-title {
-    -fx-font-size: 26px;
+    -fx-font-size: 28px;
     -fx-font-weight: bold;
-    -fx-text-fill: #203d2e;
+    -fx-text-fill: #18261E;
 }
 
 .credit-table {
-    -fx-border-color: #d6e4db;
+    -fx-border-color: #E1EAE4;
     -fx-background-color: white;
 }
 
 .credit-table .column-header .label {
     -fx-font-size: 13px;
-    -fx-text-fill: #203d2e;
+    -fx-text-fill: #18261E;
 }
 
 .credit-status {
-    -fx-text-fill: #52675b;
+    -fx-text-fill: #4E6157;
     -fx-font-size: 13px;
 }
 
 .credit-status:error {
-    -fx-text-fill: #a12922;
+    -fx-text-fill: #A12922;
     -fx-font-weight: bold;
 }
 
@@ -35,16 +35,16 @@
 }
 
 .credit-payment-button {
-    -fx-background-color: #e6f1ea;
-    -fx-text-fill: #203d2e;
-    -fx-background-radius: 6px;
+    -fx-background-color: #EAF5EE;
+    -fx-text-fill: #18261E;
+    -fx-background-radius: 8px;
     -fx-font-size: 13px;
     -fx-padding: 5px 10px;
     -fx-cursor: hand;
 }
 
 .credit-payment-button:hover {
-    -fx-background-color: #d6e8dc;
+    -fx-background-color: #DCEFE2;
 }
 
 .credit-table .numeric-column.table-cell {
