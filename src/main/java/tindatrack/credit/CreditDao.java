@@ -16,6 +16,7 @@ import java.util.Optional;
 
 import tindatrack.authentication.OwnerSession;
 import tindatrack.core.DatabaseConnection;
+import tindatrack.core.DatabaseLocks;
 import tindatrack.core.SessionState;
 
 /** Reads credit data and saves utang/payments for the currently signed-in owner. */
@@ -57,10 +58,10 @@ public final class CreditDao {
     int recordUtang(UtangRequest request) throws IOException, SQLException {
         requireOwnerAccess();
         UtangRequest validated = CreditRules.validate(request);
-        try (Connection connection = DatabaseConnection.getConnection()) {
-            if (validated.customerId() == null) {
-                lockCustomerNames(connection);
-            }
+        // A new customer name is checked and inserted while holding the customer-name lock.
+        try (DatabaseLocks.Held lock = validated.customerId() == null
+                     ? DatabaseLocks.acquire(DatabaseLocks.CUSTOMER_NAMES) : DatabaseLocks.none();
+             Connection connection = DatabaseConnection.getConnection()) {
             connection.setAutoCommit(false);
             try {
                 requireOwnerAccess();
@@ -138,18 +139,6 @@ public final class CreditDao {
                     throw new SQLException("The new customer's ID was not returned.");
                 }
                 return new LockedCustomer(keys.getInt(1), new BigDecimal("0.00"));
-            }
-        }
-    }
-
-    private void lockCustomerNames(Connection connection) throws SQLException {
-        // The connection closes after commit/rollback, releasing this MySQL lock.
-        try (PreparedStatement statement = connection.prepareStatement("SELECT GET_LOCK(?, 3)")) {
-            statement.setString(1, "tindatrack.customer-names");
-            try (ResultSet rows = statement.executeQuery()) {
-                if (!rows.next() || rows.getInt(1) != 1) {
-                    throw new SQLException("Could not acquire the customer name lock.");
-                }
             }
         }
     }
@@ -232,7 +221,7 @@ public final class CreditDao {
      */
     public List<Customer> findCustomers(String search) throws IOException, SQLException {
         requireOwnerAccess();
-        String sql = CUSTOMER_SELECT + " WHERE LOCATE(?, c.name) > 0 ORDER BY c.name, c.customer_id";
+        String sql = CUSTOMER_SELECT + " WHERE LOCATE(LOWER(?), LOWER(c.name)) > 0 ORDER BY c.name, c.customer_id";
         List<Customer> customers;
         try (Connection connection = DatabaseConnection.getConnection()) {
             connection.setReadOnly(true);

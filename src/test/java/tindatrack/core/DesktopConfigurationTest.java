@@ -4,55 +4,55 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Checks that packaging cannot accidentally select the development credentials. */
+/** Checks where the database file is kept when running from code vs the installed app. */
 class DesktopConfigurationTest {
-    private String originalPath;
+    private String originalDataDir;
     private String originalPackaged;
 
     @BeforeEach
-    void saveProperties() {
-        originalPath = System.getProperty("tindatrack.config.file");
+    void clearSettings() {
+        originalDataDir = System.getProperty(DatabaseConnection.DATA_DIR_PROPERTY);
         originalPackaged = System.getProperty("tindatrack.packaged");
-        System.clearProperty("tindatrack.config.file");
+        System.clearProperty(DatabaseConnection.DATA_DIR_PROPERTY);
         System.clearProperty("tindatrack.packaged");
     }
 
     @AfterEach
-    void restoreProperties() {
-        restore("tindatrack.config.file", originalPath);
+    void restoreSettings() {
+        restore(DatabaseConnection.DATA_DIR_PROPERTY, originalDataDir);
         restore("tindatrack.packaged", originalPackaged);
     }
 
     @Test
-    void developmentKeepsItsExistingConfiguration() {
-        assertEquals(Path.of("config", "database.properties"), DatabaseConnection.configurationPath());
+    void runningFromCodeUsesTheProjectDataFolder() {
+        assertEquals(Path.of("data"), DatabaseConnection.dataDirectory());
         assertFalse(Boolean.getBoolean("tindatrack.packaged"));
     }
 
     @Test
-    void packagedLaunchSelectsUserSettingsInsteadOfDevelopmentSettings() {
-        Path localData = Path.of("C:/Example User/Local Data");
-        DesktopLauncher.configure(localData.toString(), "C:/Example User");
+    void installedAppUsesLocalAppData() {
+        Path localData = Path.of("C:/Users/Example/AppData/Local");
+        DesktopLauncher.configure(localData.toString(), "C:/Users/Example");
         assertTrue(Boolean.getBoolean("tindatrack.packaged"));
-        assertEquals(localData.resolve("TindaTrack/config/database.properties"), DatabaseConnection.configurationPath());
-        assertNotEquals(Path.of("config/database.properties"), DatabaseConnection.configurationPath());
+        assertEquals(localData.resolve("TindaTrack/data"), DatabaseConnection.dataDirectory());
     }
 
     @Test
-    void explicitExternalConfigurationIsPreserved() {
-        Path external = Path.of("C:/Portable Test/settings.properties");
-        System.setProperty("tindatrack.config.file", external.toString());
-        DesktopLauncher.configure("C:/Local Data", "C:/Example User");
-        assertEquals(external, DatabaseConnection.configurationPath());
+    void installedAppFallsBackToUserHomeWithoutLocalAppData() {
+        Path home = Path.of("C:/Users/Example");
+        DesktopLauncher.configure("", home.toString());
+        assertEquals(home.resolve("AppData/Local/TindaTrack/data"), DatabaseConnection.dataDirectory());
     }
 
     @Test
-    void missingLocalAppDataUsesTheCurrentUserHome() {
-        Path home = Path.of("C:/Example User");
-        DesktopLauncher.configure(null, home.toString());
-        assertEquals(home.resolve("AppData/Local/TindaTrack/config/database.properties"), DatabaseConnection.configurationPath());
+    void explicitDataFolderIsKept() {
+        Path external = Path.of("D:/TindaTrackData");
+        System.setProperty(DatabaseConnection.DATA_DIR_PROPERTY, external.toString());
+        DesktopLauncher.configure("C:/Users/Example/AppData/Local", "C:/Users/Example");
+        assertEquals(external, DatabaseConnection.dataDirectory());
     }
 
     private static void restore(String key, String value) {

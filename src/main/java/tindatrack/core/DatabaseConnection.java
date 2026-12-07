@@ -1,78 +1,84 @@
 package tindatrack.core;
 
 import java.io.IOException;
-import java.io.Reader;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.util.Properties;
 
 /**
- * Opens MySQL connections using local configuration, as specified by RTM Core.
+ * Opens connections to TindaTrack's built-in H2 database (RTM Core).
+ *
+ * <p>H2 runs inside the app, so nothing has to be installed. All data is kept in one
+ * file, {@code tindatrack.mv.db}, inside the data folder:</p>
+ * <ul>
+ *   <li>Installed app: {@code %LOCALAPPDATA%\TindaTrack\data} (set by {@link DesktopLauncher}).</li>
+ *   <li>Running from code ({@code mvn javafx:run}): the project's {@code data} folder.</li>
+ *   <li>Tests: a temporary folder (set through the {@code tindatrack.data.dir} property).</li>
+ * </ul>
+ * The folder and tables are created automatically the first time a connection is opened.
  */
 public final class DatabaseConnection {
 
-    private static final Path DEFAULT_CONFIG_PATH = Path.of("config", "database.properties");
+    /** System property that chooses the data folder. */
+    public static final String DATA_DIR_PROPERTY = "tindatrack.data.dir";
+    private static final Path DEFAULT_DATA_DIR = Path.of("data");
+    private static final String DATABASE_NAME = "tindatrack";
+
+    /**
+     * MODE=MySQL keeps MySQL-style SQL working; IGNORECASE=TRUE makes text comparisons
+     * ignore capital letters (as MySQL did); DB_CLOSE_DELAY=-1 keeps the database open
+     * while the app runs instead of reopening the file for every query.
+     */
+    private static final String SETTINGS = ";MODE=MySQL;IGNORECASE=TRUE;DB_CLOSE_DELAY=-1";
+
+    private static volatile boolean schemaReady;
 
     private DatabaseConnection() {
         // This utility class is used through its static getConnection method.
     }
 
     /**
-     * Opens a new connection. The caller must close it, preferably using
-     * try-with-resources. Maven uses project-local settings; the desktop launcher
-     * supplies the current user's external settings path.
+     * Opens a new connection. The caller must close it, preferably using try-with-resources.
+     * @throws IOException if the data folder cannot be created
+     * @throws SQLException if the database cannot be opened (for example, TindaTrack is
+     *                      already open in another window, which locks the file)
      */
     public static Connection getConnection() throws IOException, SQLException {
-        Path configPath = configurationPath();
-        if (!Files.isRegularFile(configPath)) {
-            throw new IOException("Create the local database settings from the safe example first.");
+        Path folder = dataDirectory();
+        Files.createDirectories(folder);
+        String url = "jdbc:h2:file:" + folder.toAbsolutePath().resolve(DATABASE_NAME) + SETTINGS;
+        Connection connection = DriverManager.getConnection(url, "tindatrack", "");
+        if (!schemaReady) {
+            prepareSchema(connection);
         }
-
-        Properties config = new Properties();
-        try (Reader reader = Files.newBufferedReader(configPath, StandardCharsets.UTF_8)) {
-            config.load(reader);
-        } catch (IllegalArgumentException exception) {
-            throw new IOException("Invalid properties format in config/database.properties.");
-        }
-
-        String url = requiredProperty(config, "db.url").trim();
-        String username = requiredProperty(config, "db.username").trim();
-        String password = requiredProperty(config, "db.password");
-
-        if (!url.startsWith("jdbc:mysql://")) {
-            throw new IOException("db.url must begin with jdbc:mysql://.");
-        }
-
-        Properties connectionProperties = new Properties();
-        connectionProperties.setProperty("user", username);
-        connectionProperties.setProperty("password", password);
-        connectionProperties.setProperty("connectTimeout", "5000");
-        connectionProperties.setProperty("socketTimeout", "5000");
-
-        return DriverManager.getConnection(url, connectionProperties);
+        return connection;
     }
 
-    /** An explicit path lets packaged launches work independently of their working directory. */
-    static Path configurationPath() {
-        String explicit = System.getProperty("tindatrack.config.file");
-        return explicit == null || explicit.isBlank() ? DEFAULT_CONFIG_PATH : Path.of(explicit);
+    /** Creates any missing tables once per app run. */
+    private static synchronized void prepareSchema(Connection connection) throws IOException, SQLException {
+        if (schemaReady) return;
+        try {
+            DatabaseSetup.createMissingTables(connection);
+        } catch (IOException | SQLException | RuntimeException failure) {
+            connection.close();
+            throw failure;
+        }
+        schemaReady = true;
+    }
+
+    /** The folder holding the database file; see the class description. */
+    public static Path dataDirectory() {
+        String explicit = System.getProperty(DATA_DIR_PROPERTY);
+        return explicit == null || explicit.isBlank() ? DEFAULT_DATA_DIR : Path.of(explicit);
     }
 
     /**
-     * Rejects missing or blank database settings without trimming the returned value.
-     * Preserving the value lets the caller keep meaningful whitespace in a password.
-     * @return the configured value exactly as loaded from the properties file
-     * @throws IOException if the requested setting is absent or blank
+     * Forgets that the tables were checked, so the next connection checks again.
+     * Only needed by tests that switch to a new, empty data folder.
      */
-    private static String requiredProperty(Properties config, String key) throws IOException {
-        String value = config.getProperty(key);
-        if (value == null || value.isBlank()) {
-            throw new IOException("Set " + key + " in config/database.properties.");
-        }
-        return value;
+    public static synchronized void resetForNewDataDirectory() {
+        schemaReady = false;
     }
 }

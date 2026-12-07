@@ -9,9 +9,10 @@ import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.Optional;
 
 import tindatrack.core.DatabaseConnection;
+import tindatrack.core.DatabaseLocks;
 import tindatrack.core.SessionState;
 
-/** Reads and creates owner accounts in MySQL. */
+/** Reads and creates owner accounts in the TindaTrack database. */
 public class UserDao {
 
     private final SessionState sessions;
@@ -59,7 +60,7 @@ public class UserDao {
     }
 
     /**
-     * Checks for an existing username or owner under a connection-scoped MySQL lock
+     * Checks for an existing username or owner under a registration lock
      * before inserting an account. The lock is released when the connection closes.
      * @param passwordHash an already encoded password hash, never a plain password
      * @return CREATED, USERNAME_TAKEN, or OWNER_EXISTS according to the database checks
@@ -67,9 +68,9 @@ public class UserDao {
     public CreateResult createOwner(String fullName, String username, String passwordHash)
             throws IOException, SQLException {
         sessions.requireSignedOut();
-        // MySQL releases this registration lock when this connection closes.
-        try (Connection connection = DatabaseConnection.getConnection()) {
-            lockOwnerRegistration(connection);
+        // The registration lock is released when this block ends.
+        try (DatabaseLocks.Held lock = DatabaseLocks.acquire(DatabaseLocks.OWNER_REGISTRATION);
+             Connection connection = DatabaseConnection.getConnection()) {
 
             String checkSql = """
                     SELECT EXISTS(SELECT 1 FROM users WHERE username = ?) AS username_taken,
@@ -96,26 +97,10 @@ public class UserDao {
                 insert.executeUpdate();
                 return CreateResult.CREATED;
             } catch (SQLIntegrityConstraintViolationException exception) {
-                if (exception.getErrorCode() == 1062) { // MySQL duplicate key
+                if ("23505".equals(exception.getSQLState())) { // duplicate key (unique username)
                     return CreateResult.USERNAME_TAKEN;
                 }
                 throw exception;
-            }
-        }
-    }
-
-    /**
-     * Waits up to three seconds for the named registration lock on this connection.
-     * This serializes the owner check and insert among callers using the same lock.
-     * @throws SQLException if MySQL does not grant the lock
-     */
-    private void lockOwnerRegistration(Connection connection) throws SQLException {
-        try (PreparedStatement lock = connection.prepareStatement("SELECT GET_LOCK(?, 3)")) {
-            lock.setString(1, "tindatrack.owner-registration");
-            try (ResultSet result = lock.executeQuery()) {
-                if (!result.next() || result.getInt(1) != 1) {
-                    throw new SQLException("Owner registration lock was unavailable.");
-                }
             }
         }
     }

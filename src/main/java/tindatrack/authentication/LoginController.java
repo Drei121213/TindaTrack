@@ -210,7 +210,7 @@ public class LoginController {
             createAccountLink.setVisible(true);
             if (feedbackLabel.getText().isEmpty()) {
                 showFeedback(Boolean.getBoolean("tindatrack.packaged")
-                        ? "Cannot connect to MySQL. Check the database setup and try again."
+                        ? "Cannot open the TindaTrack database. Close any other TindaTrack window and try again."
                         : "Could not check account availability. Please try again.", true);
             }
         });

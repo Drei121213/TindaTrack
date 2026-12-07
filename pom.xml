@@ -23,6 +23,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <javafx.version>21.0.12</javafx.version>
+        <h2.version>2.4.240</h2.version>
         <mysql.connector.version>9.7.0</mysql.connector.version>
         <!-- The isolated test launcher overrides this; normal tests stay here. -->
         <tindatrack.test.workingDirectory>${project.basedir}</tindatrack.test.workingDirectory>
@@ -35,10 +36,18 @@
             <version>5.14.1</version>
             <scope>test</scope>
         </dependency>
+        <!-- Built-in SQL database: runs inside the app, nothing to install. -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>${h2.version}</version>
+        </dependency>
+        <!-- Only for the one-time copy of the old MySQL data; not included in the app. -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
             <version>${mysql.connector.version}</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
@@ -60,21 +69,6 @@
                 <version>3.5.4</version>
                 <configuration>
                     <workingDirectory>${tindatrack.test.workingDirectory}</workingDirectory>
-                </configuration>
-            </plugin>
-            <!-- Run the database check in its own Java process. -->
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
-                <version>3.6.4</version>
-                <configuration>
-                    <executable>${java.home}/bin/java</executable>
-                    <workingDirectory>${project.basedir}</workingDirectory>
-                    <arguments>
-                        <argument>-classpath</argument>
-                        <classpath />
-                        <argument>tindatrack.core.DatabaseConnectionTest</argument>
-                    </arguments>
                 </configuration>
             </plugin>
             <plugin>

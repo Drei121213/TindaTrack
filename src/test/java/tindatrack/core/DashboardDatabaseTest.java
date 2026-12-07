@@ -5,14 +5,12 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import tindatrack.authentication.OwnerSession;
 import tindatrack.guest.GuestSession;
 import tindatrack.testing.IsolatedDatabase;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Read-only summary checks; fixtures can change only on the verified test server. */
-@EnabledIfEnvironmentVariable(named = "TINDATRACK_ISOLATED_TESTS", matches = "true")
+/** Dashboard summary checks on a temporary H2 database (see IsolatedDatabase). */
 class DashboardDatabaseTest {
     private static final LocalDate TODAY = LocalDate.of(2026, 11, 28);
     private SessionState sessions;

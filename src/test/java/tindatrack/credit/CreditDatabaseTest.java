@@ -16,7 +16,6 @@ import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import tindatrack.authentication.OwnerSession;
 import tindatrack.core.DatabaseConnection;
 import tindatrack.core.SessionState;
@@ -26,8 +25,7 @@ import tindatrack.testing.IsolatedDatabase;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Real MySQL tests; skipped unless launched against a verified disposable server. */
-@EnabledIfEnvironmentVariable(named = "TINDATRACK_ISOLATED_TESTS", matches = "true")
+/** Real database tests on a temporary H2 database (see IsolatedDatabase). */
 class CreditDatabaseTest {
 
     private SessionState sessions;
@@ -240,7 +238,7 @@ class CreditDatabaseTest {
     private void withFailingBalanceUpdate(CheckedAction action) throws Exception {
         IsolatedDatabase.execute("""
                 CREATE TRIGGER day5_fail_balance BEFORE UPDATE ON customers
-                FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Injected balance update failure'
+                FOR EACH ROW CALL 'tindatrack.testing.FailingTrigger'
                 """);
         try {
             action.run();

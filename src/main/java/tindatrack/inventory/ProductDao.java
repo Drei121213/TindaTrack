@@ -13,6 +13,7 @@ import java.util.List;
 
 import tindatrack.authentication.OwnerSession;
 import tindatrack.core.DatabaseConnection;
+import tindatrack.core.DatabaseLocks;
 import tindatrack.core.SessionState;
 
 /** Reads and changes products for the active owner. */
@@ -34,7 +35,7 @@ public final class ProductDao {
     }
 
     /**
-     * Checks the product name and inserts under a shared MySQL name lock.
+     * Checks the product name and inserts under the shared product-name lock.
      * Rechecks the owner session after waiting and immediately before the insert.
      * @param expirationDate expiration date, or null for no expiration
      * @return DUPLICATE_NAME when the name check finds a row; otherwise ADDED
@@ -42,8 +43,8 @@ public final class ProductDao {
     public AddResult addProduct(String name, BigDecimal price, int stockQuantity,
                                 LocalDate expirationDate) throws IOException, SQLException {
         sessions.requireActive(owner);
-        try (Connection connection = DatabaseConnection.getConnection()) {
-            lockProductNames(connection);
+        try (DatabaseLocks.Held lock = DatabaseLocks.acquire(DatabaseLocks.PRODUCT_NAMES);
+             Connection connection = DatabaseConnection.getConnection()) {
             sessions.requireActive(owner);
             try (PreparedStatement check = connection.prepareStatement(
                     "SELECT 1 FROM products WHERE name = ? LIMIT 1")) {
@@ -70,7 +71,7 @@ public final class ProductDao {
 
     /**
      * Updates price, stock, and expiration only if all stored fields still match original.
-     * The MySQL null-safe equality operator also matches two absent expiration dates.
+     * IS NOT DISTINCT FROM also matches two absent (NULL) expiration dates.
      * @param original snapshot loaded before editing; the product name is not changed
      * @return true if exactly one row was updated; false if no row matched the snapshot
      */
@@ -80,7 +81,7 @@ public final class ProductDao {
         String sql = """
                 UPDATE products SET price = ?, stock_qty = ?, expiration_date = ?
                 WHERE product_id = ? AND name = ? AND price = ? AND stock_qty = ?
-                    AND expiration_date <=> ?
+                    AND expiration_date IS NOT DISTINCT FROM ?
                 """;
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -96,14 +97,14 @@ public final class ProductDao {
     /**
      * Deletes only a row that still matches the complete original product snapshot.
      * @return DELETED for one removed row, STALE for no match, or REFERENCED for
-     * MySQL foreign-key errors 1451 and 1217; other SQL errors are propagated
+     * a foreign-key error (SQLState 23503); other SQL errors are propagated
      */
     public DeleteResult deleteProduct(Product original) throws IOException, SQLException {
         sessions.requireActive(owner);
         String sql = """
                 DELETE FROM products
                 WHERE product_id = ? AND name = ? AND price = ? AND stock_qty = ?
-                    AND expiration_date <=> ?
+                    AND expiration_date IS NOT DISTINCT FROM ?
                 """;
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -111,7 +112,7 @@ public final class ProductDao {
             sessions.requireActive(owner);
             return statement.executeUpdate() == 1 ? DeleteResult.DELETED : DeleteResult.STALE;
         } catch (SQLException exception) {
-            if (exception.getErrorCode() == 1451 || exception.getErrorCode() == 1217) {
+            if ("23503".equals(exception.getSQLState())) { // another record still references it
                 return DeleteResult.REFERENCED;
             }
             throw exception;
@@ -146,7 +147,7 @@ public final class ProductDao {
     }
 
     /**
-     * Searches product names using a bound literal fragment rather than LIKE wildcards.
+     * Searches product names (ignoring capital letters) using a bound literal fragment rather than LIKE wildcards.
      * @param name fragment to find after stripping whitespace; empty matches all names
      * @return matching products ordered by name and product ID
      */
@@ -155,7 +156,7 @@ public final class ProductDao {
         String sql = """
                 SELECT product_id, name, price, stock_qty, expiration_date
                 FROM products
-                WHERE LOCATE(?, name) > 0
+                WHERE LOCATE(LOWER(?), LOWER(name)) > 0
                 ORDER BY name, product_id
                 """;
         List<Product> found;
@@ -197,17 +198,5 @@ public final class ProductDao {
             }
         }
         return products;
-    }
-
-    private void lockProductNames(Connection connection) throws SQLException {
-        // Closing the connection releases the lock. It covers the name check and insert.
-        try (PreparedStatement statement = connection.prepareStatement("SELECT GET_LOCK(?, 3)")) {
-            statement.setString(1, "tindatrack.product-names");
-            try (ResultSet result = statement.executeQuery()) {
-                if (!result.next() || result.getInt(1) != 1) {
-                    throw new SQLException("Could not acquire the product name lock.");
-                }
-            }
-        }
     }
 }

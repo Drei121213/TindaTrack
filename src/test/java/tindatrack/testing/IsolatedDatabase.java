@@ -1,35 +1,35 @@
 package tindatrack.testing;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.time.LocalDate;
 
 import tindatrack.core.DatabaseConnection;
 
-/** Refuses fixture writes unless this is the launcher's temporary MySQL instance. */
+/**
+ * Gives database tests their own empty H2 database in a new temporary folder under
+ * {@code target/}, so tests never touch the real store data (in the project's
+ * {@code data/} folder or in AppData).
+ */
 public final class IsolatedDatabase {
+
+    private static Path folder;
 
     private IsolatedDatabase() {
     }
 
-    public static void verify() throws Exception {
-        if (!"true".equals(System.getenv("TINDATRACK_ISOLATED_TESTS"))) {
-            throw new IllegalStateException("Use scripts/test_day5.py to run isolated database checks.");
-        }
-        Path expected = Path.of(System.getenv("TINDATRACK_TEST_DATADIR")).toRealPath();
-        Path target = Path.of(System.getenv("TINDATRACK_TEST_TARGET")).toRealPath();
-        if (!expected.startsWith(target) || expected.equals(target)) {
-            throw new IllegalStateException("Test data directory must be inside project target.");
-        }
-        try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT @@datadir");
-             ResultSet rows = statement.executeQuery()) {
-            rows.next();
-            if (!Path.of(rows.getString(1)).toRealPath().equals(expected)) {
-                throw new IllegalStateException("Refusing to write fixtures to a different MySQL server.");
-            }
+    /** Points the app at a fresh temporary database (once per test run). */
+    public static synchronized void verify() throws Exception {
+        if (folder != null) return;
+        Path target = Path.of("target").toAbsolutePath();
+        Files.createDirectories(target);
+        folder = Files.createTempDirectory(target, "test-h2-");
+        System.setProperty(DatabaseConnection.DATA_DIR_PROPERTY, folder.toString());
+        DatabaseConnection.resetForNewDataDirectory();
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            // Opening the first connection creates the tables.
         }
     }
 

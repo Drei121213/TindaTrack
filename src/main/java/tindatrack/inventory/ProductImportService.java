@@ -10,6 +10,7 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 import tindatrack.core.DatabaseConnection;
+import tindatrack.core.DatabaseLocks;
 import tindatrack.inventory.ProductImportFile.Row;
 
 /**
@@ -30,8 +31,6 @@ public final class ProductImportService {
 
     /** How many products were actually inserted and skipped. */
     public record Result(int added, int skipped) { }
-
-    private static final String NAME_LOCK = "tindatrack.product-names"; // same lock as ProductDao.addProduct
 
     private final ProductDao products;
 
@@ -60,8 +59,9 @@ public final class ProductImportService {
      */
     public Result importNew(List<Row> rows) throws IOException, SQLException {
         products.requireOwnerAccess();
-        try (Connection connection = DatabaseConnection.getConnection()) {
-            lockProductNames(connection); // stops Add Product from inserting the same name meanwhile
+        // The product-name lock stops Add Product from inserting the same name meanwhile.
+        try (DatabaseLocks.Held lock = DatabaseLocks.acquire(DatabaseLocks.PRODUCT_NAMES);
+             Connection connection = DatabaseConnection.getConnection()) {
             connection.setAutoCommit(false);
             try {
                 int added = 0;
@@ -93,18 +93,6 @@ public final class ProductImportService {
             check.setString(1, name);
             try (ResultSet match = check.executeQuery()) {
                 return match.next();
-            }
-        }
-    }
-
-    private static void lockProductNames(Connection connection) throws SQLException {
-        // The lock is released automatically when the connection closes.
-        try (PreparedStatement statement = connection.prepareStatement("SELECT GET_LOCK(?, 3)")) {
-            statement.setString(1, NAME_LOCK);
-            try (ResultSet result = statement.executeQuery()) {
-                if (!result.next() || result.getInt(1) != 1) {
-                    throw new SQLException("Another product change is in progress. Please try again.");
-                }
             }
         }
     }

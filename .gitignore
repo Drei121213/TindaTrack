@@ -41,6 +41,9 @@ target/
 .settings/
 nbproject/private/
 
+# Local H2 database used while running from code (mvn javafx:run)
+/data/
+
 # Local credentials (safe example files may be shared)
 .env
 .env.*

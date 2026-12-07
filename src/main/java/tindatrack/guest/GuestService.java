@@ -37,14 +37,14 @@ public final class GuestService {
     /**
      * Returns only product name, price, and stock for the active guest.
      * @param search literal name fragment; surrounding whitespace is removed and
-     * an empty fragment matches all names through MySQL LOCATE
+     * an empty fragment matches all names; LOWER makes the search ignore capital letters
      * @return matching rows ordered by name and product ID
      */
     public List<ProductRow> findProducts(String search) throws IOException, SQLException {
         String sql = """
                 SELECT name, price, stock_qty
                 FROM products
-                WHERE LOCATE(?, name) > 0
+                WHERE LOCATE(LOWER(?), LOWER(name)) > 0
                 ORDER BY name, product_id
                 """;
         List<ProductRow> products = new ArrayList<>();
