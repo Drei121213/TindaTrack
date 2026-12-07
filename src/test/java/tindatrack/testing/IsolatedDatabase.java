@@ -54,18 +54,6 @@ public final class IsolatedDatabase {
                 """);
     }
 
-    public static void resetNena() throws Exception {
-        verify();
-        execute("DELETE FROM payments WHERE customer_id IN (SELECT customer_id FROM customers WHERE name = 'Aling Nena')");
-        execute("DELETE FROM credit_transactions WHERE customer_id IN (SELECT customer_id FROM customers WHERE name = 'Aling Nena')");
-        execute("UPDATE customers SET balance = 250.00 WHERE name = 'Aling Nena'");
-        execute("""
-                INSERT INTO credit_transactions (customer_id, items, amount, transaction_date)
-                SELECT customer_id, 'Opening balance', 250.00, '2026-09-28 08:00:00'
-                FROM customers WHERE name = 'Aling Nena'
-                """);
-    }
-
     public static void seedProducts() throws Exception {
         verify();
         execute("DELETE FROM products");

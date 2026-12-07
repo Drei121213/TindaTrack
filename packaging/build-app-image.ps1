@@ -1,6 +1,7 @@
 #requires -Version 5.1
 <#
-Build the Day 7 Task 3 Windows application image, without installing anything.
+Build the TindaTrack Windows application image (a folder with TindaTrack.exe), without installing anything.
+The app uses its built-in H2 database, so the image needs no database server or settings file.
 Only explicitly selected build files enter the payload. Never copy the project root.
 #>
 [CmdletBinding()]
@@ -63,7 +64,7 @@ try {
 
     [xml]$pom = Get-Content -LiteralPath 'pom.xml' -Raw
     $fxVersion = [string]$pom.project.properties.'javafx.version'
-    $mysqlVersion = [string]$pom.project.properties.'mysql.connector.version'
+    $h2Version = [string]$pom.project.properties.'h2.version'
     $projectVersion = [string]$pom.project.version
     if ($projectVersion -notmatch '^\d+\.\d+(\.\d+)?(-SNAPSHOT)?$') {
         throw 'Review the numeric Windows app version for this Maven version.'
@@ -81,19 +82,25 @@ try {
     New-Item -ItemType Directory -Path $work, $stage, $fxModules, $native, $destination | Out-Null
     Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-    # Audit the built application JAR before staging it; only application classes/FXML/CSS and Maven metadata are expected.
+    # Audit the built application JAR before staging it: application classes/FXML/CSS, the database schema,
+    # the made-up sample product CSV and Maven metadata are expected. Anything else stops the build.
     $archive = [IO.Compression.ZipFile]::OpenRead($applicationJar)
     try {
         foreach ($entry in $archive.Entries) {
             if ($entry.FullName.EndsWith('/')) { continue }
             if ($entry.Name -eq '.gitkeep' -and $entry.Length -eq 0) { continue }
             if ($entry.FullName -notmatch '^tindatrack/.*\.(class|fxml|css)$' -and
+                $entry.FullName -ne 'tindatrack/database/schema.sql' -and
+                $entry.FullName -ne 'tindatrack/samples/sample-products.csv' -and
+                $entry.FullName -notmatch '^tindatrack/images/logo-[a-z0-9-]+\.png$' -and
                 $entry.FullName -notmatch '^META-INF/(MANIFEST.MF|maven/[^/]+/[^/]+/pom\.(xml|properties))$') {
                 throw "Unexpected application resource; review before packaging: $($entry.FullName)"
             }
         }
         foreach ($required in @('tindatrack/fxml/login.fxml', 'tindatrack/fxml/inventory.fxml',
-                                 'tindatrack/css/login.css', 'tindatrack/core/DesktopLauncher.class')) {
+                                 'tindatrack/css/login.css', 'tindatrack/core/DesktopLauncher.class',
+                                 'tindatrack/database/schema.sql', 'tindatrack/samples/sample-products.csv',
+                                 'tindatrack/images/logo-full.png', 'tindatrack/images/logo-icon-32.png')) {
             if ($null -eq $archive.GetEntry($required)) { throw "Required application entry is missing: $required" }
         }
     } finally { $archive.Dispose() }
@@ -123,29 +130,19 @@ try {
         $null = Require-File (Join-Path $native $dll)
     }
 
-    $connectorFolder = Join-Path $repository "com/mysql/mysql-connector-j/$mysqlVersion"
-    $connector = Require-File (Join-Path $connectorFolder "mysql-connector-j-$mysqlVersion.jar")
-    [xml]$connectorPom = Get-Content -LiteralPath (Join-Path $connectorFolder "mysql-connector-j-$mysqlVersion.pom") -Raw
-    $namespaces = New-Object System.Xml.XmlNamespaceManager($connectorPom.NameTable)
-    $namespaces.AddNamespace('m', 'http://maven.apache.org/POM/4.0.0')
-    # Optional cloud-authentication libraries are not runtime dependencies of this local MySQL application.
-    $dependencies = @($connectorPom.SelectNodes(
-        '/m:project/m:dependencies/m:dependency[not(m:optional="true") and not(m:scope="test") and not(m:scope="provided")]', $namespaces))
-    # Fail on a changed dependency graph rather than silently omitting a future JDBC runtime dependency.
-    if ($dependencies.Count -ne 1 -or $dependencies[0].groupId -ne 'com.google.protobuf' -or
-        $dependencies[0].artifactId -ne 'protobuf-java') {
-        throw 'The Connector/J dependency graph changed; review the runtime allowlist.'
-    }
-    $protobufVersion = [string]$dependencies[0].version
-    $protobuf = Require-File (Join-Path $repository "com/google/protobuf/protobuf-java/$protobufVersion/protobuf-java-$protobufVersion.jar")
-    Copy-Item -LiteralPath $connector, $protobuf -Destination $stage
-    # This exact example has empty credentials; the real config file is never read by this script.
-    New-Item -ItemType Directory -Path (Join-Path $stage 'config') | Out-Null
-    $safeExample = Get-Content -LiteralPath 'config/database.properties.example' -Raw
-    if ($safeExample -notmatch '(?m)^db.username=\s*\r?$' -or $safeExample -notmatch '(?m)^db.password=\s*\r?$') {
-        throw 'The shared database example must keep username/password empty.'
-    }
-    Copy-Item -LiteralPath 'config/database.properties.example' -Destination (Join-Path $stage 'config')
+    # The built-in H2 database is one self-contained JAR with no other runtime dependencies.
+    $h2 = Require-File (Join-Path $repository "com/h2database/h2/$h2Version/h2-$h2Version.jar")
+    Copy-Item -LiteralPath $h2 -Destination $stage
+
+    # License notices shipped with the app (the Java runtime adds its own under runtime\legal).
+    $licenses = Join-Path $stage 'licenses'
+    if (-not (Test-Path -LiteralPath $licenses)) { New-Item -ItemType Directory -Path $licenses | Out-Null }
+    Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $licenses 'TindaTrack-LICENSE.txt')
+    Copy-Item -LiteralPath (Require-File (Join-Path $PSScriptRoot 'licenses/H2-LICENSE.txt')) -Destination $licenses
+    Copy-Item -LiteralPath (Require-File (Join-Path $PSScriptRoot 'licenses/README.txt')) -Destination $licenses
+    # The Maven JavaFX JARs carry no notice files, so the official OpenJFX 21 notices are kept in the project.
+    $null = Require-File (Join-Path $PSScriptRoot 'licenses/javafx/javafx.base/LICENSE')
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'licenses/javafx') -Destination $licenses -Recurse
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'APP_IMAGE_README.txt') -Destination $stage
 
     # Keep the complete Java SE APIs plus JavaFX, crypto, locales and JavaFX's optional Unsafe support.
@@ -159,6 +156,7 @@ try {
     Invoke-Checked $jpackage @('--type', 'app-image', '--name', 'TindaTrack', '--app-version', $appVersion,
         '--description', 'Sari-sari store management application', '--input', $stage, '--dest', $destination,
         '--runtime-image', $runtime, '--main-jar', 'tindatrack.jar', '--main-class', 'tindatrack.core.DesktopLauncher',
+        '--icon', (Require-File (Join-Path $PSScriptRoot 'windows/TindaTrack.ico')),
         '--java-options', '--add-modules=javafx.controls,javafx.fxml',
         '--java-options', '-Djava.library.path=$APPDIR/../runtime/bin/javafx', '--java-options', '-Dfile.encoding=UTF-8',
         '--temp', (Join-Path $work 'jpackage-temp'))
@@ -181,7 +179,7 @@ try {
     if ($privateFiles.Count -ne 0) { throw 'Unexpected private/data files in the image.' }
     $manifest = [ordered]@{
         mavenVersion = $projectVersion; appVersion = $appVersion; java = (& $jpackage --version | Out-String).Trim()
-        javafx = $fxVersion; connectorJ = $mysqlVersion; protobuf = $protobufVersion
+        javafx = $fxVersion; h2 = $h2Version
         databaseServerBundled = $false; credentialsBundled = $false; storeDataBundled = $false
         modules = @($runtimeModules)
         files = @(Get-ChildItem -LiteralPath $image -Recurse -File | ForEach-Object {
@@ -190,7 +188,7 @@ try {
     }
     $manifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $image 'build-manifest.json') -Encoding UTF8
     Write-Host "Application image ready: $launcher"
-    Write-Host 'Copy the entire TindaTrack folder. MySQL setup is still a separate approved task.'
+    Write-Host 'Copy the entire TindaTrack folder. No database or Java installation is needed to run it.'
 } finally {
     $env:JAVA_HOME = $originalJava
     $env:Path = $originalPath

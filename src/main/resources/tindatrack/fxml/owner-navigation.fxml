@@ -2,6 +2,8 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
@@ -13,7 +15,9 @@
       prefWidth="230" minWidth="230" spacing="6" fillWidth="true" styleClass="owner-sidebar">
     <HBox alignment="CENTER_LEFT" spacing="10">
         <VBox.margin><Insets bottom="18" left="6" /></VBox.margin>
-        <Label text="T" styleClass="brand-mark" />
+        <ImageView fitWidth="40" fitHeight="40" preserveRatio="true" smooth="true" accessibleText="TindaTrack logo">
+            <image><Image url="@../images/logo-icon-64.png"/></image>
+        </ImageView>
         <VBox>
             <Label text="TindaTrack" styleClass="brand-name" />
             <Label fx:id="ownerName" wrapText="true" maxWidth="150" styleClass="brand-owner" />

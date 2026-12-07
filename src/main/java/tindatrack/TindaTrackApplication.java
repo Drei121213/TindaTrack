@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -56,8 +57,17 @@ public class TindaTrackApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         stage.setTitle("TindaTrack");
+        addWindowIcons(stage);
         showLogin(stage);
         stage.show();
+    }
+
+    /** The TindaTrack logo in the title bar and taskbar; Windows picks the best size. */
+    private void addWindowIcons(Stage stage) {
+        for (int size : new int[] {16, 32, 48, 64, 256}) {
+            URL icon = getClass().getResource("/tindatrack/images/logo-icon-" + size + ".png");
+            if (icon != null) stage.getIcons().add(new Image(icon.toExternalForm()));
+        }
     }
 
     private void showLogin(Stage stage) throws IOException {

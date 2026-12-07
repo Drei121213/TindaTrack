@@ -81,7 +81,7 @@ try {
         shortcutTargetsLauncher = ($mainExe.Count -eq 1 -and @($shortcuts | Where-Object { $_.Target -ne ('[#' + $mainExe[0].Key + ']') }).Count -eq 0)
         bundledRuntime = ('jvm.dll' -in $names -and 'java.exe' -in $names)
         bundledJavaFx = ('glass.dll' -in $names -and 'prism_d3d.dll' -in $names -and 'javafx_font.dll' -in $names)
-        requiredJars = ('tindatrack.jar' -in $names -and @($names -match '^mysql-connector-j-.+\.jar$').Count -eq 1 -and @($names -match '^protobuf-java-.+\.jar$').Count -eq 1)
+        requiredJars = ('tindatrack.jar' -in $names -and @($names -match '^h2-.+\.jar$').Count -eq 1 -and 'H2-LICENSE.txt' -in $names)
         noPrivateDataFiles = ($badFiles.Count -eq 0)
         downgradeBlocked = ($downgradeRows.Count -eq 1 -and @($actions | Where-Object Name -eq 'JpDisallowDowngrade').Count -eq 1)
     }
@@ -90,8 +90,8 @@ try {
         mode = 'Read-only MSI metadata; installation was not executed'
         product = $properties['ProductName']; version = $properties['ProductVersion']; upgradeCode = $properties['UpgradeCode']
         fileCount = $files.Count; shortcuts = $shortcuts; installDirectory = '%LOCALAPPDATA%\TindaTrackApp'
-        configDirectory = '%LOCALAPPDATA%\TindaTrack\config'; checks = $checks; failedChecks = $failed
-        installationTest = 'Not Run'; uninstallationTest = 'Not Run'; mysqlDeployment = 'Not included'
+        dataDirectory = '%LOCALAPPDATA%\TindaTrack\data'; checks = $checks; failedChecks = $failed
+        installationTest = 'Not Run'; uninstallationTest = 'Not Run'; database = 'H2 (built in)'
     }
     if (-not [string]::IsNullOrWhiteSpace($ReportPath)) {
         $output = [IO.Path]::GetFullPath($ReportPath)

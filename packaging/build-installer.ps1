@@ -1,7 +1,11 @@
 #requires -Version 5.1
 <#
-Build a Windows EXE installer from a verified app image. Does not download tools,
-run the installer, configure MySQL, or copy any development credentials/data.
+Build TindaTrack-Setup.exe from a verified app image. Does not download tools,
+run the installer, or copy any development data. A desktop shortcut is added unless
+-NoDesktopShortcut is given.
+
+Usage (from the project folder):
+  powershell -ExecutionPolicy Bypass -File packaging\build-installer.ps1 -BuildName v1
 #>
 [CmdletBinding()]
 param(
@@ -10,13 +14,14 @@ param(
     [string]$AppImage,
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._-]*$')]
     [string]$BuildName = (Get-Date -Format 'yyyyMMdd-HHmmss-fff'),
-    [switch]$DesktopShortcut,
+    [switch]$NoDesktopShortcut,
     [switch]$CheckOnly
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+$DesktopShortcut = -not $NoDesktopShortcut
 # Keep this identity unchanged for future releases of the same product.
 $upgradeUuid = '73a1767c-fbb5-4b33-8563-07e488bc114d'
 
@@ -116,7 +121,7 @@ try {
             Image = $image; AppVersion = $manifest.appVersion; ImageIntegrity = 'Pass'
             Jdk = '21 x64'; Wix3ToolsPresent = $toolsPresent
             InstallDirectory = '%LOCALAPPDATA%\TindaTrackApp'
-            ConfigurationDirectory = '%LOCALAPPDATA%\TindaTrack\config'
+            DataDirectory = '%LOCALAPPDATA%\TindaTrack\data'
             StartMenu = $true; DesktopShortcut = [bool]$DesktopShortcut
             UpgradeUuid = $upgradeUuid; InstallerCreated = $false
         }
@@ -134,6 +139,7 @@ try {
         '--app-version', [string]$manifest.appVersion, '--description', 'Sari-sari store management application',
         '--dest', $destination, '--temp', (Join-Path $work 'jpackage-temp'),
         '--resource-dir', (Join-Path $PSScriptRoot 'windows'),
+        '--icon', (Require-File (Join-Path $PSScriptRoot 'windows/TindaTrack.ico')),
         '--win-per-user-install', '--install-dir', 'TindaTrackApp', '--win-dir-chooser',
         '--win-menu', '--win-menu-group', 'TindaTrack', '--win-upgrade-uuid', $upgradeUuid, '--verbose')
     if ($DesktopShortcut) { $arguments += '--win-shortcut' }
@@ -162,12 +168,13 @@ try {
         sha256 = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash
         bytes = (Get-Item -LiteralPath $setup).Length; upgradeUuid = $upgradeUuid
         perUserInstall = $true; installDirectory = '%LOCALAPPDATA%\TindaTrackApp'; downgradesAllowed = $false
-        configDirectory = '%LOCALAPPDATA%\TindaTrack\config'; startMenu = $true; desktopShortcut = [bool]$DesktopShortcut
+        dataDirectory = '%LOCALAPPDATA%\TindaTrack\data'; startMenu = $true; desktopShortcut = [bool]$DesktopShortcut
+        database = "H2 $($manifest.h2) (built in, created on first launch)"
         databaseServerIncluded = $false; credentialsIncluded = $false; storeRecordsIncluded = $false
         msiChecksPassed = $inspection.checks.Count
         installerExecuted = $false
     }
     $metadata | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $destination 'installer-manifest.json') -Encoding UTF8
     Write-Host "Installer created: $setup"
-    Write-Host 'This script did not run it or configure MySQL. Installation/uninstallation verification is a separate test.'
+    Write-Host 'Test it: run the installer, open TindaTrack from the desktop shortcut, create an account, then uninstall.'
 } finally { Pop-Location }

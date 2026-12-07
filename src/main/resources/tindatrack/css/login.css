@@ -191,18 +191,6 @@
     -fx-padding: 24px 16px;
 }
 
-.brand-mark {
-    -fx-background-color: #8FD19E;
-    -fx-background-radius: 10px;
-    -fx-min-width: 38px;
-    -fx-min-height: 38px;
-    -fx-max-width: 38px;
-    -fx-max-height: 38px;
-    -fx-alignment: center;
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #123222;
-}
 
 .brand-name {
     -fx-font-size: 18px;

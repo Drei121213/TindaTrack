@@ -15,7 +15,7 @@
             <name>GNU General Public License, version 2 only</name>
             <url>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</url>
             <distribution>repo</distribution>
-            <comments>Applies to TindaTrack's own application code. Third-party components retain their own licenses and exceptions; see docs/licensing/LICENSE_REVIEW.md.</comments>
+            <comments>Applies to TindaTrack's own application code. Third-party components keep their own licenses; see packaging/licenses.</comments>
         </license>
     </licenses>
 
@@ -24,7 +24,6 @@
         <maven.compiler.release>21</maven.compiler.release>
         <javafx.version>21.0.12</javafx.version>
         <h2.version>2.4.240</h2.version>
-        <mysql.connector.version>9.7.0</mysql.connector.version>
         <!-- The isolated test launcher overrides this; normal tests stay here. -->
         <tindatrack.test.workingDirectory>${project.basedir}</tindatrack.test.workingDirectory>
     </properties>
@@ -41,13 +40,6 @@
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
             <version>${h2.version}</version>
-        </dependency>
-        <!-- Only for the one-time copy of the old MySQL data; not included in the app. -->
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>${mysql.connector.version}</version>
-            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>

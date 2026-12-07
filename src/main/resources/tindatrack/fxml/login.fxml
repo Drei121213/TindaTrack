@@ -5,12 +5,16 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tindatrack.authentication.LoginController" fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" styleClass="form-scroll">
     <StackPane styleClass="login-root">
         <VBox fx:id="loginForm" alignment="CENTER" spacing="12" maxWidth="420" maxHeight="-Infinity" styleClass="login-card">
-            <Label text="TindaTrack" styleClass="login-title"/>
+            <ImageView fitWidth="170" fitHeight="170" preserveRatio="true" smooth="true" accessibleText="TindaTrack logo">
+                <image><Image url="@../images/logo-full.png"/></image>
+            </ImageView>
             <Label text="Sign in to manage your store" wrapText="true" styleClass="login-subtitle"/>
             <VBox spacing="5">
                 <Label text="Username" styleClass="field-label"/>
